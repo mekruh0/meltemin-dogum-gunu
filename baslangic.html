@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fdf0f4 !important; font-family: 'Poppins', sans-serif; height: 100vh; margin:0; display:flex; align-items:center; justify-content:center; overflow: hidden; }
+        .container { text-align: center; }
+        
+        .envelope-wrapper { position: relative; width: 300px; height: 200px; background: #ff8fa3; margin: 0 auto; border-radius: 0 0 15px 15px; cursor: pointer; box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2); }
+        
+        /* Zarf Kapağı - En Üstte Durmalı */
+        .lid { position: absolute; top: 0; left: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-top: 110px solid #ff4d6d; transform-origin: top; transition: transform 0.6s ease-in-out; z-index: 10; }
+        
+        /* Mektup - Başta Gizli ve Altta */
+        .letter { position: absolute; bottom: 10px; left: 5%; width: 90%; height: 80%; background: white; border-radius: 5px; transition: 0.6s; z-index: 2; display: flex; align-items: center; justify-content: center; font-family: 'Dancing Script'; color: #ff4d6d; font-size: 1.8rem; opacity: 0; transform: translateY(0); }
+        
+        /* Kalp Kilidi */
+        .heart { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; color: white; z-index: 11; transition: 0.3s; }
+        
+        /* AÇIK HALİ */
+        .envelope-wrapper.open .lid { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .letter { transform: translateY(-100px); opacity: 1; z-index: 5; }
+        .envelope-wrapper.open .heart { opacity: 0; pointer-events: none; }
+
+        h1 { color: #ff4d6d; font-family: 'Dancing Script'; font-size: 3rem; margin-bottom: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bir Mesajın Var! ✨</h1>
+        <div class="envelope-wrapper" id="envelope" onclick="openAndPlay()">
+            <div class="lid"></div>
+            <div class="letter">İyi ki Doğdun...</div>
+            <div class="heart">❤️</div>
+        </div>
+        <p style="color: #ff4d6d; font-weight: bold; margin-top: 30px;">Zarfı Açmak İçin Dokun...</p>
+    </div>
+
+    <script>
+        function openAndPlay(){
+            // Müziği tetikle
+            window.parent.postMessage('playMusic', '*');
+            
+            // Zarfı aç
+            const env = document.getElementById('envelope');
+            env.classList.add('open');
+            
+            setTimeout(() => {
+                location.href = 'anilar.html';
+            }, 2500);
+        }
+    </script>
+</body>
+</html>

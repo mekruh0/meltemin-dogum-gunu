@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background: #fdf0f4 !important; font-family: 'Poppins', sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; margin:0; }
+        .q-card { background: white; padding: 40px; border-radius: 30px; width: 90%; max-width: 500px; box-shadow: 0 20px 40px rgba(255, 77, 109, 0.15); text-align: center; transition: 0.3s; }
+        .q-title { color: #ff4d6d; font-size: 1.8rem; margin-bottom: 10px; font-weight: bold; }
+        .q-text { color: #555; font-size: 1.1rem; margin-bottom: 25px; min-height: 50px; line-height: 1.6; }
+        .opt { display: block; background: #fff0f3; padding: 15px; margin: 12px 0; border-radius: 15px; cursor: pointer; color: #ff4d6d; font-weight: 600; border: 2px solid transparent; transition: 0.2s; }
+        .opt:hover { background: #ff4d6d; color: white; transform: translateY(-3px); }
+        .progress { font-size: 0.8rem; color: #aaa; margin-top: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        .btn-final { background: #ff4d6d; color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 1.1rem; display: none; margin: 20px auto 0; transition: 0.3s; }
+        .btn-final:hover { transform: scale(1.05); background: #ff3355; }
+    </style>
+</head>
+<body>
+    <div class="q-card" id="quizCard">
+        <div class="q-title" id="mainTitle">Test ✨</div>
+        <p class="q-text" id="qText"></p>
+        <div id="optionsArea"></div>
+        <div class="progress" id="progText"></div>
+        <button class="btn-final" id="finalBtn" onclick="location.href='stat-card.html'">Ödülümü Ver ❤️</button>
+    </div>
+
+    <script>
+        const questions = [
+            { q: "En sevdiğimiz aktivite nedir?", a: ["Gülmek", "Dertleşmek", "Hepsi"] },
+            { q: "Moralimiz bozukken bizi ne neşelendirir?", a: ["Oyun Oynamak", "Müzik Dinlemek", "Birbirimize Sövmek"] },
+            { q: "Bu dostluğun en iyi yanı nedir?", a: ["Güven", "Eğlence", "Kafa Dengi Olması"] },
+            { q: "Sence bu sürpriz nasıl gidiyor?", a: ["Efsane", "Çok İyi", "Harika (Seçmek Zorundasın)"] }
+        ];
+
+        let current = 0;
+
+        function showQ() {
+            const q = questions[current];
+            document.getElementById('qText').innerText = q.q;
+            document.getElementById('progText').innerText = `Soru ${current + 1} / ${questions.length}`;
+            const area = document.getElementById('optionsArea');
+            area.innerHTML = '';
+            q.a.forEach(opt => {
+                const div = document.createElement('div');
+                div.className = 'opt';
+                div.innerText = opt;
+                div.onclick = next;
+                area.appendChild(div);
+            });
+        }
+
+        function next() {
+            current++;
+            if(current < questions.length) {
+                showQ();
+            } else {
+                // Final ekranı düzenlemesi
+                document.getElementById('mainTitle').innerText = "Tebrikler! ❤️";
+                document.getElementById('qText').innerHTML = "<b>Aslında bu bir test değildi...</b><br><br>Sadece seninle olan her küçük detayın benim için ne kadar değerli olduğunu hatırlatmak istedim.<br><br><span style='color:#ff4d6d;'>Ödülün: Kocaman Bir Sarılmak! 🤗</span>";
+                document.getElementById('optionsArea').innerHTML = '';
+                document.getElementById('progText').style.display = 'none';
+                document.getElementById('finalBtn').style.display = 'block';
+            }
+        }
+
+        showQ();
+    </script>
+</body>
+</html>

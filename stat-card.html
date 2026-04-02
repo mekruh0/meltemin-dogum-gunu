@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background: #fdf0f4 !important; font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .card { background: #2f3136; color: white; width: 350px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: left; }
+        .banner { height: 100px; background: #FF6ECE; }
+        
+        /* PROFİL FOTOĞRAFI BURADA AYARLANIYOR */
+        .pfp { 
+            width: 80px; 
+            height: 80px; 
+            border-radius: 50%; 
+            border: 5px solid #2f3136; 
+            margin-top: -40px; 
+            margin-left: 20px; 
+            background-color: #eee;
+            background-image: url('profil.jpg'); /* FOTOĞRAFININ ADINI BURAYA YAZ */
+            background-size: cover; 
+            background-position: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .info { padding: 20px; }
+        .stat-bar { background: #444; height: 10px; border-radius: 5px; margin: 10px 0; overflow: hidden; }
+        .fill { height: 100%; background: #ff4d6d; }
+        button { transition: 0.3s; }
+        button:hover { opacity: 0.8; transform: scale(1.02); }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="banner"></div>
+        <div class="pfp"></div>
+        <div class="info">
+            <h2 style="margin:0">Meltem <span style="color:#b9bbbe; font-size:1rem;">#2026</span></h2>
+            <p style="color:#b9bbbe; font-size:0.9rem;">Level: ∞ / Sugar Daddy?!!</p>
+            <hr style="border:0; border-top:1px solid #444; margin: 15px 0;">
+            <p style="font-size: 0.8rem; margin-bottom: 5px;"><b>YETENEKLER</b></p>
+            
+            Sabır <div class="stat-bar"><div class="fill" style="width:100%"></div></div>
+            Espri <div class="stat-bar"><div class="fill" style="width:95%"></div></div>
+            Güzellik <div class="stat-bar"><div class="fill" style="width:100%"></div></div>
+            
+            <button onclick="location.href='wrapped.html'" style="width:100%; background:#ff4d6d; color:white; border:none; padding:12px; border-radius:5px; cursor:pointer; margin-top:15px; font-weight: bold;">Yılı Özetleyelim mi? 🎵</button>
+        </div>
+    </div>
+</body>
+</html>

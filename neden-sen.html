@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Neden Sen? ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fdf0f4 !important; font-family: 'Poppins', sans-serif; text-align: center; padding: 50px 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #ff4d6d; font-family: 'Dancing Script', cursive; font-size: 3.5rem; margin-bottom: 40px; }
+        .reason-list { display: flex; flex-direction: column; gap: 15px; }
+        .reason-item { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; font-weight: 500; color: #555; }
+        .reason-item:hover { transform: scale(1.02); background: #ff4d6d; color: white; }
+        .btn { background: #4a90e2; color: white; padding: 15px 40px; border-radius: 50px; text-decoration: none; margin: 50px 0; display: inline-block; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Neden Sen? ❤️</h1>
+        <div id="list" class="reason-list"></div>
+        <a href="quiz.html" class="btn">Testi Başlat 🧠</a>
+    </div>
+    <script>
+        const reasons = [
+            "Gülüşün dünyayı daha yaşanılır bir yer yaptığı için.",
+            "En saçma şakalarıma bile gülebildiğin için.",
+            "Sadece yanımda olman bile huzur verdiği için.",
+            "Beni olduğum gibi kabul ettiğin için.",
+            "Gözlerindeki o bitmeyen enerji için.",
+            "En zor zamanlarımda desteğini hiç esirgemediğin için.",
+            "Seninle saatlerce konuşsam da hiç sıkılmadığım için.",
+            "Kalbimin derinliklerini görebilen nadir insanlardan olduğun için.",
+            "Hayallerime ortak olduğun için.",
+            "Dürüstlüğünden asla ödün vermediğin için.",
+            "Sırlarımı gözüm kapalı emanet edebildiğim için.",
+            "Her günümü bir şekilde güzelleştirmeyi başardığın için.",
+            "Bana güven verdiğin için.",
+            "Küçük şeylerle bile mutlu olabildiğin için.",
+            "Merhametin ve vicdanın için.",
+            "Hayata bakış açın bana ilham verdiği için.",
+            "Birlikte saçmalamanın tadı başka kimsede olmadığı için.",
+            "Kötü günümde bile beni güldürebildiğin için.",
+            "Bana kendimi özel hissettirdiğin için.",
+            "Varlığınla hayatıma anlam kattığın için."
+        ];
+        
+        // 100'e tamamlayan anlamlı ve farklı devamı
+        const moreReasons = [
+            "Fedakarlıkların için.", "Samimiyetin için.", "Duruşun için.", "Sonsuz sabrın için.", 
+            "Her zaman doğruyu söylediğin için.", "Bana inandığın için.", "Sesindeki huzur için.",
+            "Paylaştığımız tüm anılar için.", "Gelecekteki hayallerimiz için.", "Eşsiz karakterin için.",
+            "Modum düştüğünde beni ayağa kaldırdığın için.", "Fikirlerine değer verdiğim için.",
+            "Bana kattığın her güzel duygu için.", "Zekânla beni hayran bıraktığın için.",
+            "Zorluklara karşı dik duruşun için.", "Yüreğinin güzelliği için.", "Sana her an ulaşabildiğim için.",
+            "Beni dinlediğin için.", "Eleştirilerinle beni geliştirdiğin için.", "Kırmadan sevdiğin için.",
+            "Paylaşmayı bildiğin için.", "Empati yeteneğin için.", "Nazikliğin için.", "Sana olan saygım için.",
+            "Beni asla yarı yolda bırakmadığın için.", "Bitmeyen neşen için.", "Doğallığın için.",
+            "Bakışlarınla çok şey anlattığın için.", "Vefa borcun değil, sevgin için.", "Cesaretin için.",
+            "Yol arkadaşlığın için.", "Bana sabrettiğin için.", "Ortak zevklerimiz için.", "Sohbetinin tadı için.",
+            "Bana öğrettiklerin için.", "Gülümsemeni benden esirgemediğin için.", "Hatalarımı örttüğün için.",
+            "Başarımla gurur duyduğun için.", "En büyük sırdaşım olduğun için.", "Sana her baktığımda iyi ki dediğim için.",
+            "Karakterin için.", "Güzelliğin için.", "Asaletine hayran olduğum için.", "Dostluğun tanımı olduğun için.",
+            "Beraber sustuğumuz anlar için.", "Müziği beraber hissettiğimiz için.", "Bana nefes olduğun için.",
+            "Canım yandığında canın yandığı için.", "Beni koruyup kolladığın için.", "Sana minnettar olduğum için.",
+            "Önyargısız olduğun için.", "Huzurun adresi olduğun için.", "Heyecanımı paylaştığın için.",
+            "Sakinliğin için.", "Sana duyduğum derin sevgi için.", "Dünyanın en iyi arkadaşı olduğun için.",
+            "Yeniden başlama gücü verdiğin için.", "Karanlığımı aydınlattığın için.", "Dualarımda olduğun için.",
+            "Gelecekte yanımda olmanı istediğim için.", "Sana her zaman güvendiğim için.", "İyi ki doğduğun için.",
+            "Şu an bu yazıyı okuduğun için.", "Bana gülümsediğin için.", "Beni sevdiğin için.",
+            "Gerçekten sen olduğun için.", "Başka kimseye benzemediğin için.", "Mucizem olduğun için.",
+            "Umut verdiğin için.", "Beni tamamladığın için.", "Her şey için.", "Sonsuza dek seninle olmak istediğim için.",
+            "Beni dünyanın en şanslı insanı yaptığın için.", "Ömrüme ömür kattığın için.", "En güzel anılarımın başrolü olduğun için.",
+            "Seninle her yolun güzel olduğu için.", "Asla değişmediğin için.", "İyi ki hayatımda olduğun için.",
+            "Ve her şeyden öte, sadece sen olduğun için."
+        ];
+
+        const allReasons = [...reasons, ...moreReasons];
+        const listDiv = document.getElementById('list');
+        allReasons.forEach((text, index) => {
+            const div = document.createElement('div');
+            div.className = 'reason-item';
+            div.textContent = text;
+            listDiv.appendChild(div);
+        });
+    </script>
+</body>
+</html>

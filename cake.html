@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background: #fdf0f4 !important; font-family: 'Poppins', sans-serif; text-align: center; margin: 0; padding-top: 50px; }
+        
+        /* Pasta Tasarımı */
+        .cake { position: relative; width: 250px; height: 200px; margin: 100px auto 0; }
+        .plate { width: 300px; height: 10px; background: #ccc; position: absolute; bottom: -10px; left: -25px; border-radius: 10px; }
+        
+        .layer { position: absolute; width: 250px; border-radius: 15px 15px 0 0; }
+        .layer-bottom { background: #f4d0d4; height: 80px; bottom: 0; width: 250px; }
+        .layer-middle { background: #ff8fa3; height: 60px; bottom: 80px; width: 200px; left: 25px; }
+        .layer-top { background: #ff4d6d; height: 40px; bottom: 140px; width: 150px; left: 50px; }
+
+        /* Krema Damlaları */
+        .drip { position: absolute; width: 20px; height: 25px; background: #ff4d6d; border-radius: 0 0 10px 10px; top: 0; }
+
+        /* Mumlar */
+        .candle { width: 10px; height: 40px; background: white; border-top: 4px solid #ff4d6d; position: absolute; top: -40px; left: 70px; border-radius: 2px; cursor: pointer; }
+        .flame { position: absolute; top: -15px; left: 1px; width: 8px; height: 15px; background: orange; border-radius: 50% 50% 20% 20%; animation: flicker 0.1s infinite alternate; }
+        .candle.out .flame { display: none; }
+        .candle.out { background: #555; }
+
+        @keyframes flicker { from { opacity: 0.8; transform: scale(1); } to { opacity: 1; transform: scale(1.2); } }
+        
+        .btn-finish { background: #ff4d6d; color: white; border: none; padding: 15px 40px; border-radius: 50px; cursor: pointer; font-weight: bold; margin-top: 60px; display: none; animation: pop 0.3s; }
+        @keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+    </style>
+</head>
+<body>
+    <h1 style="color: #ff4d6d;">Mumları Üfle Meltem! 🎂</h1>
+    <p style="color: #888;">(Mumların üzerine tıkla)</p>
+
+    <div class="cake">
+        <div class="layer layer-bottom"></div>
+        <div class="layer layer-middle"></div>
+        <div class="layer layer-top">
+            <div class="candle" id="c1" onclick="blow(1)"><div class="flame"></div></div>
+            <div class="drip" style="left:10px"></div>
+            <div class="drip" style="left:50px"></div>
+            <div class="drip" style="left:110px"></div>
+        </div>
+        <div class="plate"></div>
+    </div>
+
+    <button id="finalBtn" class="btn-finish" onclick="location.href='sertifika.html'">Hediye Belgeni Al ✨</button>
+
+    <script>
+        let count = 0;
+        function blow(n) {
+            const c = document.getElementById('c'+n);
+            if(!c.classList.contains('out')) {
+                c.classList.add('out');
+                count++;
+                if(count === 1) {
+                    document.getElementById('finalBtn').style.display = 'inline-block';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

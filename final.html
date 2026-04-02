@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@600&display=swap" rel="stylesheet">
+    <style>
+        body { background: #fdf0f4; margin: 0; height: 100vh; display: flex; align-items: center; justify-content: center; overflow: hidden; text-align: center; }
+        .final-message { padding: 20px; z-index: 10; position: relative; }
+        h1 { font-family: 'Dancing Script', cursive; font-size: 4rem; color: #ff4d6d; margin: 0; line-height: 1.2; text-shadow: 3px 3px 10px rgba(0,0,0,0.1); }
+        .heart-animation { font-size: 5rem; margin-top: 20px; animation: beat 1s infinite; }
+        
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="final-message">
+        <h1>İYİKİ DOĞDUN<br>İYİKİ VARSIN<br>İYİKİ HAYATIMA RENK KATTIN<br>SENİ ÇOK SEVİYORUM</h1>
+        <div class="heart-animation">❤️</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        // Sayfa yüklenince konfetiyi patlat
+        window.onload = function() {
+            var duration = 15 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background: #fdf0f4 !important; font-family: 'Poppins', sans-serif; text-align: center; padding-top: 50px; }
+        #wheel { width: 300px; height: 300px; border-radius: 50%; border: 10px solid #ff4d6d; margin: 20px auto; position: relative; transition: transform 4s cubic-bezier(0.15, 0, 0.15, 1); background: conic-gradient(#ff8fa3 0% 25%, #ff4d6d 25% 50%, #ff8fa3 50% 75%, #ff4d6d 75% 100%); }
+        .arrow { width: 0; height: 0; border-left: 20px solid transparent; border-right: 20px solid transparent; border-top: 30px solid #222; position: absolute; left: 50%; transform: translateX(-50%); z-index: 10; }
+    </style>
+</head>
+<body>
+    <div class="arrow"></div>
+    <div id="wheel"></div>
+    <h2 id="msg">Hediyeni görmek için çevir!</h2>
+    <button onclick="spin()" id="spinBtn" style="background:#ff4d6d; color:white; padding:15px 40px; border-radius:50px; border:none; cursor:pointer;">ÇEVİR 🚀</button>
+    
+    <script>
+        function spin() {
+            const wheel = document.getElementById('wheel');
+            const deg = Math.floor(5000 + Math.random() * 5000);
+            wheel.style.transform = `rotate(${deg}deg)`;
+            document.getElementById('spinBtn').style.display = 'none';
+            setTimeout(() => {
+                document.getElementById('msg').innerHTML = "KAZANDIN: <b>Sakarya'ya geldiğinde 1 günlüğüne ne istersen!</b> ❤️ <br><br> <button onclick=\"location.href='contract.html'\" style='background:#4a90e2; color:white; border:none; padding:10px 20px; border-radius:20px; cursor:pointer;'>Sözleşmeye Geç ✨</button>";
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
